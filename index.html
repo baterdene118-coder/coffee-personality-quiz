@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basecamp Coffee — Таны кофе зан чанар</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 50%, #4ECDC4 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 36px;
+    max-width: 560px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  /* ── HEADER ── */
+  .brand {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #4ECDC4;
+    margin-bottom: 6px;
+  }
+
+  /* ── WELCOME SCREEN ── */
+  #screen-welcome { text-align: center; }
+  #screen-welcome h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #2d2d2d;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  #screen-welcome p {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS DOTS ── */
+  .progress-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    transition: background 0.3s;
+  }
+  .dot.active { background: #FF6B6B; }
+  .dot.done   { background: #4ECDC4; }
+
+  /* ── QUESTION SCREEN ── */
+  #screen-question { display: none; }
+  .question-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #FF6B6B;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-size: 20px;
+    font-weight: 800;
+    color: #2d2d2d;
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 12px; }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 2px solid #e8e8e8;
+    border-radius: 14px;
+    background: white;
+    cursor: pointer;
+    font-size: 15px;
+    color: #333;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .option-btn:hover {
+    border-color: #FF6B6B;
+    background: #fff5f5;
+    transform: translateX(4px);
+  }
+  .option-btn .icon { font-size: 22px; flex-shrink: 0; }
+
+  /* ── RESULT SCREEN ── */
+  #screen-result { display: none; text-align: center; }
+
+  .result-img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 20px;
+  }
+
+  .personality-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF6B6B, #FFE66D);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  #screen-result h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #2d2d2d;
+    margin-bottom: 8px;
+  }
+
+  .tagline {
+    font-size: 15px;
+    color: #888;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .coffee-rec {
+    background: linear-gradient(135deg, #f0fbfa, #fff9e6);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .coffee-rec .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #4ECDC4;
+    margin-bottom: 4px;
+  }
+  .coffee-rec .coffee-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #2d2d2d;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #FF6B6B, #ff8e53);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 36px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255,107,107,0.45);
+  }
+
+  .btn-ghost {
+    background: none;
+    border: 2px solid #e0e0e0;
+    border-radius: 14px;
+    padding: 12px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: #bbb; color: #555; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 480px) {
+    body {
+      align-items: flex-start;
+      padding: 0;
+      background: white;
+    }
+    .card {
+      border-radius: 0;
+      padding: 32px 20px 40px;
+      min-height: 100vh;
+      box-shadow: none;
+    }
+    /* gradient strip at top instead of full background */
+    .card::before {
+      content: '';
+      display: block;
+      height: 6px;
+      background: linear-gradient(90deg, #FF6B6B, #FFE66D, #4ECDC4);
+      border-radius: 0;
+      margin: -32px -20px 28px;
+    }
+    #screen-welcome h1 { font-size: 24px; }
+    #screen-welcome p  { font-size: 14px; }
+    .question-text     { font-size: 18px; }
+    .option-btn        { padding: 16px 14px; font-size: 14px; min-height: 56px; }
+    .option-btn .icon  { font-size: 20px; }
+    .btn-primary       { width: 100%; text-align: center; padding: 16px; }
+    .btn-ghost         { width: 100%; text-align: center; }
+    .result-img        { max-height: 180px; }
+    #screen-result h2  { font-size: 22px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideOutLeft {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(-40px); }
+  }
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0.7); }
+    65%  { transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  .screen-enter  { animation: fadeInUp 0.4s ease forwards; }
+  .q-slide-in    { animation: slideInRight 0.32s ease forwards; }
+  .q-slide-out   { animation: slideOutLeft 0.22s ease forwards; }
+
+  .option-btn { opacity: 0; }
+  .option-btn.visible { animation: fadeInUp 0.3s ease forwards; }
+  .option-btn.selected {
+    border-color: #4ECDC4 !important;
+    background: #f0fbfa !important;
+    transform: translateX(6px) !important;
+  }
+
+  /* result stagger */
+  .result-child { opacity: 0; }
+  .result-child.visible { animation: fadeInUp 0.4s ease forwards; }
+  #result-badge.visible { animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+  /* ── SHARE MODAL ── */
+  .share-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.2s ease forwards;
+  }
+  @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+  .share-overlay.open { display: flex; }
+
+  .share-modal {
+    background: white;
+    border-radius: 24px;
+    padding: 28px 24px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    animation: fadeInUp 0.3s ease forwards;
+  }
+  .share-modal h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #2d2d2d;
+    margin-bottom: 4px;
+  }
+  .share-modal .sub {
+    font-size: 13px;
+    color: #999;
+    margin-bottom: 16px;
+  }
+  .share-preview {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+  .share-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .share-actions button { flex: 1; }
+  .btn-teal {
+    background: linear-gradient(135deg, #4ECDC4, #44b3ab);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .btn-teal:hover { transform: translateY(-2px); }
+  .btn-close-modal {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #aaa;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .btn-close-modal:hover { color: #666; }
+
+  /* HTML share card inside modal */
+  .share-card {
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    background: linear-gradient(135deg, #FF6B6B, #FFE66D, #4ECDC4);
+    padding: 4px;
+  }
+  .share-card-inner {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+  .share-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+  .share-card-body {
+    padding: 16px;
+    text-align: center;
+  }
+  .share-card-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #4ECDC4;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .share-card-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #2d2d2d;
+    margin-bottom: 2px;
+  }
+  .share-card-tagline {
+    font-size: 13px;
+    color: #999;
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+  .share-card-coffee {
+    font-size: 13px;
+    font-weight: 700;
+    color: #FF6B6B;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">☕ Basecamp Coffee</div>
+
+  <!-- WELCOME -->
+  <div id="screen-welcome">
+    <h1>Таны кофе зан чанар хэн бэ?</h1>
+    <p>5 хялбар асуулт хариулаад өөртөө тохирсон кофе болон<br>Basecamp-ын тусгай санал хүлээн авна уу!</p>
+    <button class="btn-primary" onclick="startQuiz()">Эхлэх →</button>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="screen-question">
+    <div class="progress-dots" id="dots"></div>
+    <div id="q-content">
+      <div class="question-label" id="q-label">Асуулт 1 / 5</div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="screen-result">
+    <img id="result-img" class="result-img result-child" src="" alt="">
+    <div class="personality-badge result-child" id="result-badge"></div>
+    <h2 id="result-title" class="result-child"></h2>
+    <div class="tagline result-child" id="result-tagline"></div>
+    <div class="coffee-rec result-child">
+      <div class="label">Таны кофе</div>
+      <div class="coffee-name" id="result-coffee"></div>
+    </div>
+    <div class="result-child">
+      <button class="btn-primary" onclick="shareResult()">Найзтайгаа хуваалцах 🎉</button><br>
+      <button class="btn-ghost" onclick="restartQuiz()">Дахин тоглох</button>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div class="share-overlay" id="share-overlay" onclick="closeShareModal(event)">
+  <div class="share-modal" onclick="event.stopPropagation()">
+    <h3>Найзтайгаа хуваалц! ☕</h3>
+    <p class="sub">Таны зан чанарын карт бэлэн боллоо</p>
+    <div class="share-card">
+      <div class="share-card-inner">
+        <img id="share-card-img" class="share-card-img" src="" alt="">
+        <div class="share-card-body">
+          <div class="share-card-brand">☕ Basecamp Coffee</div>
+          <div class="share-card-name" id="share-card-name"></div>
+          <div class="share-card-tagline" id="share-card-tagline"></div>
+          <div class="share-card-coffee" id="share-card-coffee"></div>
+        </div>
+      </div>
+    </div>
+    <div class="share-actions">
+      <button class="btn-primary" onclick="downloadShare()">⬇ Зураг татах</button>
+      <button class="btn-teal" onclick="nativeShare()">↗ Хуваалцах</button>
+    </div>
+    <button class="btn-close-modal" onclick="closeShareModal()">Хаах</button>
+  </div>
+</div>
+
+<script>
+  const personalities = {
+    bold:   { name: 'Bold Adventurer', coffee: 'Double Espresso', tagline: 'Та эрч хүчийг хайрладаг', img: 'public/espresso.jpg' },
+    cozy:   { name: 'Cozy Classic',    coffee: 'Medium Roast Drip', tagline: 'Тайвшрал ямар ч цоморлигт байдаг', img: 'public/drip-coffee.jpg' },
+    sweet:  { name: 'Sweet Enthusiast', coffee: 'Caramel Latte',   tagline: 'Амьдрал гашуун байх хэрэггүй', img: 'public/caramel-latte.jpg' },
+    artisan:{ name: 'Artisan Snob',    coffee: 'Pour-Over, Single Origin', tagline: 'Та юу хүсэхээ мэддэг', img: 'public/pour-over.jpg' }
+  };
+
+  const questions = [
+    {
+      text: 'Hogwarts-д ямар факультетт элсэх вэ?',
+      options: [
+        { icon: '🦁', text: 'Gryffindor — эр зориг, адал явдал', p: 'bold' },
+        { icon: '🦡', text: 'Hufflepuff — найрсаг, тайван',       p: 'cozy' },
+        { icon: '🐍', text: 'Slytherin — амт, нарийн сонголт',    p: 'sweet' },
+        { icon: '🦅', text: 'Ravenclaw — мэдлэг, нарийн ялгаа',  p: 'artisan' }
+      ]
+    },
+    {
+      text: 'Netflix-д ямар цувралыг хамгийн түрүүнд нээдэг вэ?',
+      options: [
+        { icon: '💥', text: 'Action/Thriller — хурдан темп',      p: 'bold' },
+        { icon: '🏡', text: 'Cozy drama / Feel-good',              p: 'cozy' },
+        { icon: '💕', text: 'Rom-com / Reality show',              p: 'sweet' },
+        { icon: '🎭', text: 'Documentary / Art-house кино',        p: 'artisan' }
+      ]
+    },
+    {
+      text: 'Баасан оройн хоол хаана идэх вэ?',
+      options: [
+        { icon: '🏕️', text: 'Шинэ газарт очиж турших',                        p: 'bold' },
+        { icon: '🏠', text: 'Гэртээ дуртай хоолоо хийх',                      p: 'cozy' },
+        { icon: '🧁', text: 'Амттан, десерт голлосон газар',                   p: 'sweet' },
+        { icon: '🍽️', text: 'Шеф тогооч удирддаг, бага суудалтай ресторан',   p: 'artisan' }
+      ]
+    },
+    {
+      text: 'Аялалын хэв маяг?',
+      options: [
+        { icon: '🎒', text: 'Backpack, аяны маршрут байхгүй',                     p: 'bold' },
+        { icon: '🏡', text: 'Airbnb, нэг газарт удаан байж амрах',                p: 'cozy' },
+        { icon: '🛍️', text: 'Shopping, хоол, инстаграмд зохих газрууд',           p: 'sweet' },
+        { icon: '🗺️', text: 'Гарын авлагатай, нарийн судалсан, музей-gallery',   p: 'artisan' }
+      ]
+    },
+    {
+      text: 'Та ямар кино баатартай адил санагддаг вэ?',
+      options: [
+        { icon: '⚡', text: 'Indiana Jones — туршилт дуртай, айдасгүй',          p: 'bold' },
+        { icon: '🧸', text: 'Paddington Bear — дулаан зүрхтэй, тайван',          p: 'cozy' },
+        { icon: '✨', text: 'Elle Woods (Legally Blonde) — оч задгай, хөгжилтэй', p: 'sweet' },
+        { icon: '🔍', text: 'Sherlock Holmes — нарийн ажиглагч, онцгой амт',     p: 'artisan' }
+      ]
+    }
+  ];
+
+  let current = 0;
+  let scores = { bold: 0, cozy: 0, sweet: 0, artisan: 0 };
+
+  function startQuiz() {
+    const welcome = document.getElementById('screen-welcome');
+    welcome.classList.add('q-slide-out');
+    setTimeout(() => {
+      welcome.style.display = 'none';
+      welcome.classList.remove('q-slide-out');
+      const qs = document.getElementById('screen-question');
+      qs.style.display = 'block';
+      renderQuestion();
+    }, 220);
+  }
+
+  function renderDots() {
+    const container = document.getElementById('dots');
+    container.innerHTML = '';
+    for (let i = 0; i < questions.length; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i < current ? ' done' : i === current ? ' active' : '');
+      container.appendChild(d);
+    }
+  }
+
+  function renderQuestion() {
+    const q = questions[current];
+    document.getElementById('q-label').textContent = `Асуулт ${current + 1} / ${questions.length}`;
+    document.getElementById('q-text').textContent = q.text;
+
+    const opts = document.getElementById('q-options');
+    opts.innerHTML = '';
+    q.options.forEach((o, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span class="icon">${o.icon}</span><span>${o.text}</span>`;
+      btn.onclick = () => pick(btn, o.p);
+      opts.appendChild(btn);
+      setTimeout(() => btn.classList.add('visible'), 60 + i * 70);
+    });
+
+    const content = document.getElementById('q-content');
+    content.classList.remove('q-slide-in');
+    void content.offsetWidth;
+    content.classList.add('q-slide-in');
+
+    renderDots();
+  }
+
+  function pick(btn, personality) {
+    document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+    btn.classList.add('selected');
+
+    scores[personality]++;
+    current++;
+
+    setTimeout(() => {
+      const content = document.getElementById('q-content');
+      content.classList.remove('q-slide-in');
+      content.classList.add('q-slide-out');
+      setTimeout(() => {
+        content.classList.remove('q-slide-out');
+        if (current < questions.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 220);
+    }, 300);
+  }
+
+  function showResult() {
+    document.getElementById('screen-question').style.display = 'none';
+    const result = document.getElementById('screen-result');
+    result.style.display = 'block';
+
+    const order = ['bold', 'cozy', 'sweet', 'artisan'];
+    const winner = order.reduce((a, b) => scores[a] >= scores[b] ? a : b);
+    const p = personalities[winner];
+
+    document.getElementById('result-img').src = p.img;
+    document.getElementById('result-img').alt = p.name;
+    document.getElementById('result-badge').textContent = '✨ Таны зан чанар';
+    document.getElementById('result-title').textContent = p.name;
+    document.getElementById('result-tagline').textContent = p.tagline;
+    document.getElementById('result-coffee').textContent = p.coffee;
+
+    document.querySelectorAll('.result-child').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 120);
+    });
+  }
+
+  let sharePersonality = null;
+
+  function shareResult() {
+    const winner = ['bold','cozy','sweet','artisan'].reduce((a,b) => scores[a] >= scores[b] ? a : b);
+    sharePersonality = personalities[winner];
+    const p = sharePersonality;
+
+    document.getElementById('share-card-img').src = p.img;
+    document.getElementById('share-card-name').textContent = p.name;
+    document.getElementById('share-card-tagline').textContent = p.tagline;
+    document.getElementById('share-card-coffee').textContent = '☕ ' + p.coffee;
+    document.getElementById('share-overlay').classList.add('open');
+  }
+
+  function closeShareModal(e) {
+    if (!e || e.target === document.getElementById('share-overlay')) {
+      document.getElementById('share-overlay').classList.remove('open');
+    }
+  }
+
+  function downloadShare() {
+    const a = document.createElement('a');
+    a.href = sharePersonality.img;
+    a.download = 'basecamp-coffee-' + sharePersonality.name.toLowerCase().replace(/ /g,'-') + '.jpg';
+    a.click();
+  }
+
+  function nativeShare() {
+    const p = sharePersonality;
+    const text = `Би Basecamp Coffee-ийн "${p.name}" зан чанартай! Миний кофе: ${p.coffee}. Чи ч гэсэн туршиж үз! ☕`;
+    if (navigator.share) {
+      navigator.share({ title: 'Basecamp Coffee Quiz', text });
+    } else {
+      navigator.clipboard.writeText(text).then(() => {
+        closeShareModal();
+        alert('Текст хуулагдлаа! 🎉');
+      });
+    }
+  }
+
+  function restartQuiz() {
+    current = 0;
+    scores = { bold: 0, cozy: 0, sweet: 0, artisan: 0 };
+    document.querySelectorAll('.result-child').forEach(el => el.classList.remove('visible'));
+    const result = document.getElementById('screen-result');
+    result.classList.add('q-slide-out');
+    setTimeout(() => {
+      result.style.display = 'none';
+      result.classList.remove('q-slide-out');
+      const welcome = document.getElementById('screen-welcome');
+      welcome.style.display = 'block';
+      welcome.classList.add('screen-enter');
+      setTimeout(() => welcome.classList.remove('screen-enter'), 400);
+    }, 220);
+  }
+</script>
+</body>
+</html>

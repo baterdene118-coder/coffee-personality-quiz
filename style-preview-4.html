@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 4 - Warm & Cozy</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(160deg, #f5ebe0, #e8d5b7);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #fffcf7;
+    border-radius: 20px;
+    padding: 44px;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(139, 90, 43, 0.12);
+  }
+  .label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a0785a;
+    margin-bottom: 20px;
+    display: block;
+    font-weight: 600;
+  }
+  .progress { display: flex; gap: 6px; margin-bottom: 26px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #e0cfc0; }
+  .dot.done { background: #a0785a; }
+  .dot.active { background: #6b3f1f; width: 24px; border-radius: 4px; }
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #3d2009;
+    margin-bottom: 28px;
+    line-height: 1.4;
+  }
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .option {
+    border: 2px solid #e8d5b7;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 15px;
+    color: #5c3317;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option:hover { border-color: #a0785a; background: #fdf6ee; }
+  .icon { font-size: 20px; }
+  .footer {
+    margin-top: 28px;
+    font-size: 13px;
+    color: #b89070;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">☕ Style 4 — Warm & Cozy</span>
+  <div class="progress">
+    <div class="dot done"></div>
+    <div class="dot done"></div>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+  <h1>It's Friday night. What are you doing? 🌙</h1>
+  <div class="options">
+    <div class="option"><span class="icon">🏔️</span> Spontaneous road trip — no plan needed</div>
+    <div class="option"><span class="icon">🛋️</span> Cozy movie night at home</div>
+    <div class="option"><span class="icon">🎂</span> Dinner with close friends, dessert mandatory</div>
+    <div class="option"><span class="icon">🍷</span> Wine bar with perfect atmosphere</div>
+  </div>
+  <div class="footer">Question 3 of 5 · Basecamp Coffee</div>
+</div>
+</body>
+</html>

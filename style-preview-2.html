@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style 2 - Minimal & Clean</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background: #fafaf8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: white;
+    border: 1px solid #e8e8e8;
+    padding: 56px;
+    max-width: 540px;
+    width: 100%;
+  }
+  .label {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 32px;
+    display: block;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+    line-height: 1.5;
+  }
+  .options { display: flex; flex-direction: column; gap: 0; }
+  .option {
+    border-top: 1px solid #e8e8e8;
+    padding: 18px 0;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 15px;
+    color: #444;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: color 0.2s;
+  }
+  .option:last-child { border-bottom: 1px solid #e8e8e8; }
+  .option:hover { color: #1a1a1a; }
+  .option:hover .arrow { opacity: 1; }
+  .arrow { opacity: 0; font-size: 18px; color: #1a1a1a; transition: opacity 0.2s; }
+  .progress {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 12px;
+    color: #bbb;
+    margin-top: 40px;
+    letter-spacing: 1px;
+  }
+  .bar { height: 2px; background: #f0f0f0; margin-top: 8px; }
+  .fill { height: 2px; background: #1a1a1a; width: 60%; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="label">Style 2 — Minimal · Question 3 of 5</span>
+  <h1>It's Friday night. What are you doing?</h1>
+  <div class="options">
+    <div class="option">Spontaneous road trip — no plan needed <span class="arrow">→</span></div>
+    <div class="option">Cozy movie night at home <span class="arrow">→</span></div>
+    <div class="option">Dinner with close friends, dessert mandatory <span class="arrow">→</span></div>
+    <div class="option">Wine bar with perfect atmosphere <span class="arrow">→</span></div>
+  </div>
+  <div class="progress">
+    3 / 5
+    <div class="bar"><div class="fill"></div></div>
+  </div>
+</div>
+</body>
+</html>
